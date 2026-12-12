@@ -1,0 +1,16 @@
+LA CASUALITA DELLA VITA - sito statico
+
+Contenuto: index.html (il gioco), favicon.svg, robots.txt.
+Non serve nessun server: sono solo file.
+
+COME METTERLO ONLINE (gratis)
+1) Netlify (il piu semplice): vai su app.netlify.com/drop e trascina qui la cartella "sito" (decomprimi prima lo zip). Ricevi subito un link pubblico.
+2) GitHub Pages: crea un repository, carica i file, poi Settings > Pages > Deploy from branch.
+3) Cloudflare Pages o Vercel: stesso principio, carichi la cartella.
+
+DOMINIO PERSONALIZZATO
+Compra un dominio (es. su Namecheap, Aruba, Cloudflare) e collegalo dal pannello del servizio che hai scelto: lo trovi sotto "Domain settings" / "Custom domain".
+
+NOTE
+- Fuori da claude.ai la storia finale e quella semplice (costruita con le parole scelte): il racconto scritto da Claude funziona solo dentro claude.ai. Per averlo anche sul sito serve un piccolo server con una chiave API.
+- Il QR della locandina punta al link claude.ai: quando hai l'indirizzo vero, rigenerala col nuovo link.

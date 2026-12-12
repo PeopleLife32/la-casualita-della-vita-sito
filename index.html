@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F4F4">
+<title>Casualità ( della vita )</title>
+<meta name="description" content="Un gioco sul caso e sulla vita: dalla nascita alla morte tocchi un puntino per fase e scopri chi sei diventato senza averlo scelto. Famiglia, soldi, incontri, imprevisti.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Casualità ( della vita )">
+<meta property="og:description" content="Un gioco sul caso e sulla vita: dalla nascita alla morte tocchi un puntino per fase e scopri chi sei diventato senza averlo scelto. Famiglia, soldi, incontri, imprevisti.">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Casualità ( della vita )">
+<meta name="twitter:description" content="Un gioco sul caso e sulla vita: dalla nascita alla morte tocchi un puntino per fase e scopri chi sei diventato senza averlo scelto. Famiglia, soldi, incontri, imprevisti.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=DotGothic16&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F4F4;--card:#fff;--ink:#0B0B0B;--muted:#6B6B6B;--line:rgba(0,0,0,.14);--red:#D71921;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#141414;--ink:#F4F4F4;--muted:#9A9A9A;--line:rgba(255,255,255,.18);--red:#FF4545;--on:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#141414;--ink:#F4F4F4;--muted:#9A9A9A;--line:rgba(255,255,255,.18);--red:#FF4545;--on:#000;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.df{font-family:"Doto","DotGothic16","Courier New",monospace;font-weight:700}
+.mo{font-family:"Space Mono","Courier New",monospace;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+main{max-width:480px;margin:0 auto;padding:0 20px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0 8px}
+.wm{font-size:14px;letter-spacing:.1em}
+.wm b{color:var(--red)}
+#help{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+#prog{display:flex;gap:7px;margin:14px 0 26px}
+.pd{width:9px;height:9px;border-radius:50%;border:1px solid var(--muted);box-sizing:border-box}
+.pd.on{background:var(--ink);border-color:var(--ink)}
+.pd.cur{border-color:var(--red);background:var(--red)}
+#fase{color:var(--muted)}
+#pn{font-size:46px;line-height:1.02;margin:8px 0 4px;word-break:break-word}
+.hint{color:var(--muted)}
+.gw{position:relative;margin:20px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.grid button{height:68px;background:none;border:0;display:grid;place-items:center;cursor:pointer;animation:in .5s both}
+@keyframes in{from{opacity:0}}
+.grid i{width:14px;height:14px;border-radius:50%;background:var(--ink);transition:transform .2s,background .2s}
+.grid button:active i{transform:scale(1.8)}
+.grid button.hit i{background:var(--red);transform:scale(2.2)}
+.grid.dim button:not(.hit){opacity:.12;pointer-events:none;transition:opacity .3s}
+.grid.few button{height:120px}.grid.few i{width:30px;height:30px}
+.rv{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);opacity:0;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 18px;text-align:center;transition:.25s}
+.rv.show{opacity:1;transform:translateY(-50%)}
+.rvl{color:var(--muted)}
+.rvw{font-size:30px;line-height:1.12;margin-top:8px;word-break:break-word}
+.rv.red .rvw{color:var(--red)}
+#pw h3,.ov h3{margin:26px 0 10px;font-weight:400;color:var(--muted)}
+.pi{position:relative;padding:0 0 18px 22px;border-left:1px solid var(--line);margin-left:4px;animation:in .5s both}
+.pi::before{content:"";position:absolute;left:-5px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.pi.red::before{background:var(--red)}
+.pl{display:block;color:var(--muted)}
+.pwd{font-size:17px;line-height:1.3}
+.pi.red .pwd{color:var(--red)}
+.ov{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:10;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ov .in{max-width:480px;margin:0 auto;padding:28px 20px 48px}
+.hero{font-size:54px;line-height:1;margin:18px 0 22px}
+.spec{border-top:1px solid var(--line)}
+.spec div{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rules{list-style:none;padding:0;margin:22px 0}
+.rules li{display:flex;gap:14px;margin:0 0 14px;font-size:16px;line-height:1.4}
+.rules .mo{color:var(--red);min-width:22px;padding-top:3px}
+.bt{display:block;width:100%;box-sizing:border-box;font:inherit;font-weight:600;font-size:16px;padding:15px 26px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--on);cursor:pointer;margin:10px 0 0}
+.bt.alt{background:transparent;color:var(--ink)}
+.et{font-size:36px;line-height:1.08;margin:10px 0 6px}
+.story{font-size:17px;line-height:1.6;margin:8px 0;white-space:pre-line}
+.ov p{line-height:1.55;font-size:16px;margin:10px 0}
+.ov ul{list-style:none;padding:0;margin:10px 0}
+.ov li{position:relative;padding-left:20px;margin:9px 0;line-height:1.45}
+.ov li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--kk,var(--ink))}
+.q{font-size:18px;line-height:1.55;border-left:3px solid var(--red);padding-left:14px;margin:20px 0}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin:3px 2px;font-size:13px}
+.chip.ch{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.chip.rd{color:var(--red);border-color:var(--red)}
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px;font-family:sans-serif">Questo gioco ha bisogno di JavaScript per funzionare.</p></noscript>
+<main>
+<div class="top"><span class="mo wm">Casualità <b>●</b></span><button id="help" type="button" aria-label="Istruzioni">?</button></div>
+<div id="prog"></div>
+<div id="fase" class="mo"></div>
+<div id="pn" class="df"></div>
+<div class="mo hint">Tocca un puntino</div>
+<div class="gw"><div id="grid" class="grid"></div><div id="rv" class="rv"><div id="rvl" class="mo rvl"></div><div id="rvw" class="df rvw"></div></div></div>
+<div id="pw" hidden><h3 class="mo">Il tuo percorso</h3><div id="path"></div></div>
+</main>
+<div class="ov" id="intro"><div class="in">
+<div class="mo wm">Un gioco sul caso <b style="color:var(--red)">●</b></div>
+<div class="df hero">Casualità<br>( della vita )</div>
+<div class="spec mo" id="sp"></div>
+<ul class="rules">
+<li><span class="mo">01</span><span><b>Una fase alla volta.</b> Tocca un puntino: nasconde una parola.</span></li>
+<li><span class="mo">02</span><span>La parola si scopre e si aggiunge al tuo percorso. Si va solo avanti, non si torna indietro.</span></li>
+<li><span class="mo">03</span><span>Tra le parole ci sono imprevisti: incidenti, malattie, colpi di fortuna.</span></li>
+<li><span class="mo">04</span><span>La morte può nascondersi in qualsiasi fase, anche in un puntino tranquillo. Quando arriva, ti racconto la tua storia.</span></li>
+</ul>
+<button class="bt" id="go" type="button">Inizia</button></div></div>
+<div class="ov" id="end" hidden><div class="in">
+<div id="ek" class="mo" style="color:var(--red)"></div>
+<div class="df et">Nessuno ha scelto da dove partire.</div>
+<div id="eb"></div>
+<button class="bt" id="re" type="button">Ricomincia</button>
+<button class="bt alt" id="sh" type="button">Cosa c’era</button>
+<div id="all" hidden></div>
+</div></div>
+<script>
+const S=[
+["Luogo di nascita","o",["nato in Italia","nato in Europa","nato in Cina","nato in Africa","nato in America","nato in India","nato in un villaggio","nato in una metropoli","nato in guerra~-","nato su un’isola","nato in Medio Oriente","nato in Russia","nato in un campo profughi~--","nato in Brasile","nato prematuro~c-","nato durante un terremoto~c"]],
+["Ceto sociale","o",["famiglia ricca~++","famiglia benestante~+","ceto medio","famiglia operaia~-","famiglia povera~--","famiglia numerosa","figlio unico","4 fratelli","genitori separati~-","famiglia per bene~+","famiglia di immigrati","famiglia di artisti","padre assente~-","madre che lavora troppo","genitori che perdono il lavoro~c-","eredità inattesa dei nonni~c+"]],
+["Infanzia","p",["maestra che crede in te~+","maestra indifferente~-","bullismo~-","nonni presenti~+","nessun libro in casa~-","scuola lontana~-","orfano~--","quartiere sicuro~+","quartiere difficile~-","genitori che leggono~+","nessuno ti abbraccia~-","trasloco continuo","un vicino che ti aiuta~p+","incendio in casa~c-","febbre che non passa~d","giochi in strada"]],
+["Adolescenza","p",["amici veri~+","cattive compagnie~-","un educatore che ti guida~++","nessuno che ti ascolta~-","primo amore","sport~+","droga~-","abbandono scolastico~-","scuola privata~+","scuola pubblica","una prof che ti vede~+","bocciatura~-","incidente in motorino~d","overdose~d","un libro che ti cambia~c+","paralisi dopo un incidente~c--"]],
+["Studio","s",["liceo","istituto tecnico","università~+","borsa di studio~m+","niente università~m-","Erasmus~+","studiare di notte","lavoro da studente~m-","dottorato~+","tirocinio non pagato~m-","scuola serale","corso gratuito per caso~c+","un prof che ti nota~p+","incidente in montagna~d","malattia lunga~c-","scoperta di una passione~c+"]],
+["Lavoro","m",["lavoro per bene~+","lavoro precario~-","disoccupazione~--","tanti lavori diversi","lavoro in nero~-","imprenditore","emigrare","azienda di famiglia~o+","licenziamento~-","carriera~+","mobbing~-","un capo che crede in te~p+","stipendio troppo basso~-","caduta dal ponteggio~d","fallimento~c-","un’idea geniale~c+"]],
+["Relazioni","p",["relazione per bene~+","relazione disfunzionale~-","matrimonio","divorzio~-","un figlio","4 figli","nessun figlio","amicizia che dura~+","tradimento~-","solitudine~-","amore a prima vista~c+","un amico che ti salva~p+","mutuo a due~m","gravidanza imprevista~c","lutto improvviso~c-","incidente d’auto~d"]],
+["Maturità","m",["promozione~+","debiti~-","casa di proprietà~+","affitto per sempre~-","burnout~s-","un nuovo inizio~s","cambio città~s","risparmi~+","genitori da assistere~p","crisi di mezza età~s","vivere all’estero~s","un hobby che cambia tutto~c+","infarto nel sonno~d","tumore silenzioso~d","crisi economica~c-","vincita alla lotteria~c++"]],
+["Vecchiaia","m",["pensione~+","pensione minima~-","nipoti~p+","solitudine~p-","assistenza dei figli~p+","casa di riposo","memoria che svanisce~c-","viaggi~s+","orto e giardino~s","vedovanza~c-","un vecchio amico~p+","ricordi~s","badante","eredità da lasciare","caduta in casa~c-","pandemia~c-"]]
+];
+const X=[["nato a Napoli","nato a Milano","nato in un paese di montagna","nato in Nigeria","nato a New York","nato in un kibbutz","nato in una favela~-","complicazioni al parto~d"],["famiglia di commercianti","genitori professori~+","famiglia di agricoltori","famiglia di militari","madre sola~-","genitori medici~+","nonna che ti cresce~p+","famiglia molto religiosa"],["un cane che diventa tuo fratello","la tata che ti ama~p+","estate dai nonni al mare~+","mensa scolastica gratis~m+","il papà perde il lavoro~m-","il primo libro che leggi~c+","una casa piena di musica~p+","annegamento in piscina~d"],["un allenatore che crede in te~p+","il primo telefono~+","genitori che litigano sempre~-","un viaggio studio~m+","ti scoprono un talento~c+","esclusione dal gruppo~-","il prof di filosofia~p+","tatuaggio a 16 anni"],["stage in un’azienda famosa~m+","scuola di cinema","ingegneria","medicina a numero chiuso~m","conservatorio","ti ritiri dall’università~-","bocciato all’ammissione~-","un compagno che diventa socio~p+"],["apri un negozio","assunto per raccomandazione~m+","cucina fino a notte","rider per pagare l’affitto~m-","freelance senza clienti~-","artista che vive d’arte~c+","turni di notte in fabbrica~m-","scopri un lavoro che ami~c+"],["amore che parte e torna","convivenza troppo presto","un coinquilino amico~p+","famiglia allargata","amicizia tradita~-","storia a distanza~c","adozione","aneurisma improvviso~d"],["mutuo trentennale~m-","cambio carriera a 40 anni~s","casa al mare comprata~m+","terapia che funziona~p+","licenziato a 50 anni~m-","una lite che chiude un rapporto~-","maratona a 45 anni~s","genitori che si ammalano~c-"],["bastone e giornale al bar","la nipote che chiama ogni sera~p+","memorie per i nipoti~s","la pensione non basta~m-","il medico di una vita~p+","cena con tutti i figli~+","il vicino che porta la spesa~p+","il giardino che hai piantato~s"]];X.forEach((a,i)=>S[i][2].push(...a));
+const Z={"Luogo di nascita":["nato a Roma","nato in Sicilia","nato in Giappone","nato in Svezia","nato in Argentina","nato su una nave di soccorso~c","nato in un ospedale senza medici~-","nato in un paese che non esiste più~c"],
+"Ceto sociale":["famiglia di pescatori","famiglia di ingegneri~+","famiglia con una pizzeria","padre in carcere~-","madre che fa tre lavori~m-","famiglia diplomatica~++","genitori giovanissimi~-","vivete in una roulotte~--"],
+"Infanzia":["un nonno che ti insegna a pescare~p+","il primo giorno di scuola da solo","una maestra che ti sgrida davanti a tutti~p-","un fratello maggiore che ti protegge~p+","cresci tra due lingue","una vecchia chitarra in casa~c+","dormi in una stanza con quattro persone~-","un terremoto che cambia la città~c-"],
+"Adolescenza":["il tuo primo bacio","una band nel garage","un amico che parte e non torna~p-","ti prendono in giro per l’accento~-","il primo lavoretto estivo~m","una scuola che ti boccia il talento~-","un viaggio in treno da solo~+","un incontro che ti cambia la vita~c+"],
+"Studio":["borsa di studio all’estero~m++","un professore che ti stronca~p-","ti paga gli studi uno zio~m+","studi di notte dopo il turno~m-","un anno sabbatico~s","la tesi che diventa un’idea~c+","ti ritiri per curare un genitore~-","ripeti l’anno e trovi l’amore~c"],
+"Lavoro":["assunto da una multinazionale~m+","vivi di mance~m-","fondi una startup~s","lavori per tuo padre~o","vinci un concorso pubblico~m+","un incidente ti ferma per un anno~c-","emigri con una valigia~s-","un cliente che ti cambia la carriera~c+"],
+"Relazioni":["un matrimonio in una notte","due figli e un cane","un amore proibito~c","ti lascia chi non ti lascerebbe mai~-","una famiglia scelta~p+","un lutto che ti cambia~c-","ti trasferisci per amore~s","un matrimonio combinato~-"],
+"Maturità":["apri la tua attività~s","ti ammali e cambi priorità~c-","torni nel paese d’origine~s","diventi mentore di un ragazzo~p+","vendi la casa dei tuoi~m","raggiungi un obiettivo che non volevi più~s","una promozione che ti costa una famiglia~m","scopri di essere stato fortunato~c+"],
+"Vecchiaia":["una lettera dal passato~c+","un nipote che ti riempie la casa~p+","un viaggio che hai sempre rimandato~s","la città che non riconosci più","una caduta che cambia tutto~c-","la voce di un vecchio amico al telefono~p+","la casa troppo grande e vuota~p-","una cena a casa tua con tutti~p+"]};
+S.forEach(s=>{if(Z[s[0]])s[2].push(...Z[s[0]])});
+S.unshift(["Sesso","o",["nato uomo","nata donna"]],["Orientamento","o",["etero","omosessuale","bisessuale","lo scopri solo da adulto~c"]],["Corpo","o",["salute di ferro~+","vista debolissima~-","nato con una disabilità~-","malattia genetica rara~--","bellezza che apre porte~+","timidezza che non passa~-","un talento naturale~+","allergia a mezzo mondo","carattere solare~+","altezza fuori dalla media"]]);
+const el=id=>document.getElementById(id);
+S.forEach((s,i)=>{s.nodes=s[2].map(w=>{const [t,r=""]=w.split("~");return{t,cat:r.replace(/[+-]/g,"")||s[1],luck:(r.match(/\+/g)||[]).length-(r.match(/-/g)||[]).length,st:i}})});
+let stageIdx=0,path=[],busy=false;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pr=el("prog");for(let i=0;i<=S.length;i++){const d=document.createElement("span");d.className="pd";pr.appendChild(d)}
+function dots(){[...pr.children].forEach((d,i)=>{d.className="pd"+(stageIdx>=99||i<stageIdx?" on":i===stageIdx?" cur":"")})}
+function render(){
+ dots();
+ const last=stageIdx>=S.length;
+ el("fase").textContent=last?"Fine":"Fase "+String(stageIdx+1).padStart(2,"0")+" / "+String(S.length).padStart(2,"0");
+ el("pn").textContent=last?"Un ultimo puntino":S[stageIdx][0];
+ const g=el("grid");g.innerHTML="";
+ const pool=last?null:S[stageIdx].nodes;
+ const list=last?[{t:"Morte",cat:"d",luck:0,st:S.length,end:true}]:(pool.length>20?shuffle(pool).slice(0,20):shuffle(pool));
+ g.className="grid"+(list.length<=4?" few":"");g.style.gridTemplateColumns="repeat("+Math.min(list.length,4)+",1fr)";
+ list.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Puntino nascosto");b.innerHTML="<i></i>";b.style.animationDelay=(i*18)+"ms";b.onclick=()=>pick(n,b);g.appendChild(b)});
+}
+function addPath(n){
+ el("pw").hidden=false;
+ const d=document.createElement("div");d.className="pi"+(n.cat==="c"||n.cat==="d"?" red":"");
+ d.innerHTML='<span class="pl mo"></span><span class="pwd"></span>';
+ d.children[0].textContent=n.end?"Fine":S[n.st][0];d.children[1].textContent=n.t;
+ el("path").appendChild(d);
+}
+function pick(n,b){
+ if(busy)return;busy=true;
+ try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
+ b.classList.add("hit");
+ const rv=el("rv");rv.className="rv show"+(n.cat==="c"||n.cat==="d"?" red":"");
+ el("rvl").textContent=n.end?"Fine":S[n.st][0];el("rvw").textContent=n.t;
+ el("grid").classList.add("dim");
+ setTimeout(()=>{
+  rv.className="rv";path.push(n);addPath(n);
+  stageIdx=n.cat==="d"?99:stageIdx+1;
+  if(n.cat==="d"){dots();el("grid").innerHTML="";el("grid").classList.remove("dim");el("pn").textContent="";el("fase").textContent="Fine";setTimeout(finish,400);return}
+  render();busy=false;
+ },1300);
+}
+function finish(){
+ const last=path[path.length-1],r=path.slice(0,-1);
+ const k=c=>r.filter(n=>n.cat===c).length;
+ const L=r.reduce((a,n)=>a+n.luck,0);
+ el("ek").textContent="Fine · "+String(r.length).padStart(2,"0")+(r.length===1?" tappa":" tappe");
+ const b=el("eb");b.innerHTML="";
+ const add=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;if(tag==="h3")e.classList.add("mo");b.appendChild(e);return e};
+ const wh=["Alla nascita","Dentro di te","Nel corpo","Dove apri gli occhi","In famiglia","Da bambino","Da ragazzo","Negli studi","Nel lavoro","Negli affetti","A metà vita","Da vecchio"];
+ const ph={o:t=>"ti tocca «"+t+"»",p:t=>"incontri «"+t+"»",m:t=>"soldi e lavoro ti dicono «"+t+"»",c:t=>"arriva, senza preavviso, «"+t+"»",s:t=>"vai verso «"+t+"»",d:t=>"arriva «"+t+"», e tutto si ferma"};
+ const gf=path[0]&&path[0].t==="nata donna";
+ const by=i=>path.find(n=>!n.end&&n.st===i);
+ const bam=gf?"bambina":"bambino",rag=gf?"ragazza":"ragazzo",vec=gf?"vecchia":"vecchio";
+ const ori=(()=>{const o=by(1);if(!o)return"";return o.t==="omosessuale"?(gf?"ami le donne":"ami gli uomini"):o.t==="etero"?(gf?"ami gli uomini":"ami le donne"):o.t==="bisessuale"?"ami chi ti capita di amare, senza etichette":"solo da adulto capisci davvero chi ami"})();
+ const sent={0:t=>"Sei "+(gf?"nata femmina":"nato maschio")+".",3:t=>"Apri gli occhi nel mondo che ti è toccato: «"+t+"».",4:t=>"Intorno a te c’è «"+t+"».",2:t=>"Il corpo ti consegna «"+t+"».",5:t=>"Da "+bam+" ti segna «"+t+"».",6:t=>"Da "+rag+" arriva «"+t+"».",1:t=>"E intanto scopri chi ami: "+ori+".",7:t=>"Poi gli studi: «"+t+"».",8:t=>"Il lavoro ha il volto di «"+t+"».",9:t=>"In amore la vita ti porta «"+t+"».",10:t=>"A metà strada ti trovi davanti a «"+t+"».",11:t=>"Da "+vec+" ti restano «"+t+"»."};
+ const story=[0,3,4,2,5,6,1,7,8,9,10,11].map(i=>{const n=by(i);if(!n)return"";return n.cat==="d"?"Arriva «"+n.t+"»: e tutto si ferma.":n.cat==="c"&&i>=5?"E poi, senza preavviso: «"+n.t+"».":sent[i](n.t)}).filter(Boolean).join(" ")+(last.end?" E poi, dopo tutto questo, la fine: come per tutti.":"");
+ add("h3","La tua storia");const sp=add("p",story,"story");
+ (async()=>{try{
+  const sample=window.claude&&await claude.use("sample");if(!sample)return;
+  const st=add("p","Sto scrivendo la tua storia…");st.className="mo";st.style.color="var(--muted)";b.insertBefore(st,sp);
+  const steps=path.filter(n=>!n.end).map((n,i)=>(i+1)+") "+wh[n.st]+": "+n.t).join("\n");
+  const res=await sample("Scrivi in italiano una storia breve (110-150 parole) e avvincente della vita di questa persona, in seconda persona (tu), come l’inizio di un racconto che non riesci a smettere di leggere: apri con un’immagine forte, ritmo, dettagli concreti di luoghi e sentimenti. Concorda il genere in modo corretto: la persona è "+(gf?"nata femmina, quindi usa sei nata, cresciuta, diventata":"nato maschio, quindi usa sei nato, cresciuto, diventato")+". Intreccia nell’ordine della vita tutte queste tappe (puoi adattarle alla frase, ma senza saltarne nessuna):\n"+steps+"\nDai un nome di fantasia a una o due persone importanti (una nonna, un’amica, un amore) e falle vivere come personaggi. Tratta orientamento e corpo come parte naturale di chi è, con rispetto e senza etichette forzate. Non scrivere mai che ha scelto di essere maschio, femmina, omosessuale o altro: sono cose che le accadono. La vita finisce "+(last.end?"con la morte, come per tutti.":"proprio con l’ultima tappa, all’improvviso.")+" Tono caldo, intrigante, un po’ poetico, mai giudicante. Niente titolo, niente elenchi, niente morale: solo il racconto, in 2 o 3 paragrafi brevi.",{modelTier:"default",cache:false});
+  st.remove();if(res&&res.text&&res.text.trim().length>80)sp.textContent=res.text.trim();
+ }catch(e){document.querySelectorAll("#eb .mo").forEach(x=>{if(x.textContent.startsWith("Sto scrivendo"))x.remove()})}})();
+ if(!last.end)add("p","La tua vita si è fermata presto, senza preavviso, mentre sembrava tutto tranquillo. Non si sceglie nemmeno quando.");
+ add("h3","Quante scelte, davvero?");
+ const ul=document.createElement("ul");
+ [["o","dalla nascita e dalla famiglia in cui sei capitato"],["p","dalle persone che hai incontrato: maestri, educatori, amici, amori"],["m","dai soldi e dal lavoro"],["c","dal caso: incidenti, malattie, colpi di fortuna"],["s","dalle tue scelte, ma anche queste dipendevano da dove eri partito e da chi ti ha aiutato"]].forEach(([c,t])=>{
+  const n=k(c);if(!n)return;const li=document.createElement("li");if(c==="c")li.style.setProperty("--kk","var(--red)");li.textContent=n+" "+(n===1?"tappa dipendeva ":"tappe dipendevano ")+t+".";ul.appendChild(li)});
+ b.appendChild(ul);
+ add("p",L>=3?"Il vento ti ha spinto in avanti: molte porte si sono aperte senza che tu le aprissi.":L<=-3?"Il vento ti ha soffiato contro: hai camminato in salita, e non per colpa tua.":"Un po’ di vento a favore e un po’ contro: come quasi tutti.");
+ add("p","Nessuno sceglie dove nascere, in quale famiglia, con quanti soldi, né chi incontrerà lungo la strada. Chi è nato fortunato non ha meriti da vantare; chi è nato in salita non ha colpe da scontare. Chi ce l’ha fatta ha quasi sempre avuto vento a favore, chi è rimasto indietro ha spesso camminato controvento. Per questo, prima di giudicare una vita, prova a capirla: la tua non l’hai decisa, la attraversi, e come te la attraversano tutti gli altri.","q");
+ el("all").hidden=true;el("all").innerHTML="";
+ el("end").hidden=false;el("end").scrollTop=0;
+}
+function reset(){
+ stageIdx=0;path=[];busy=false;
+ el("path").innerHTML="";el("pw").hidden=true;
+ el("end").hidden=true;el("all").hidden=true;
+ render();window.scrollTo(0,0);
+}
+el("re").onclick=reset;
+el("sh").onclick=()=>{
+ const a=el("all");
+ if(!a.hidden){a.hidden=true;return}
+ a.innerHTML="";
+ S.forEach((s,i)=>{
+  const h=document.createElement("h3");h.className="mo";h.style.cssText="margin:20px 0 6px;font-weight:400;color:var(--muted)";h.textContent=s[0];a.appendChild(h);
+  s.nodes.forEach(n=>{const c=document.createElement("span");c.className="chip"+(path.includes(n)?" ch":"")+((n.cat==="c"||n.cat==="d")&&!path.includes(n)?" rd":"");c.textContent=n.t;a.appendChild(c)});
+ });
+ a.hidden=false;a.scrollIntoView({behavior:"smooth"});
+};
+{const tot=S.reduce((a,s)=>a+s[2].length,0);el("sp").innerHTML="<div>"+S.length+" fasi</div><div>"+Math.floor(tot/10)*10+"+ parole nascoste</div><div>ogni partita è diversa</div><div>1 fine</div>"}
+el("go").onclick=()=>{el("intro").hidden=true;window.scrollTo(0,0)};
+el("help").onclick=()=>{el("intro").hidden=false};
+reset();
+</script>
+</body>
+</html>
