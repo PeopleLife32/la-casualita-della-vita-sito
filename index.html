@@ -27,6 +27,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"H
 .mo{font-family:"Space Mono","Courier New",monospace;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
 main{max-width:480px;margin:0 auto;padding:0 20px 48px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:16px 0 8px}
+.tr{display:flex;align-items:center;gap:10px}
+.lg{display:flex;gap:2px}
+.lg button{font:inherit;font-size:12px;letter-spacing:.08em;background:none;border:0;padding:6px 4px;color:var(--muted);cursor:pointer}
+.lg button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+#intro .lg{justify-content:flex-end;margin-bottom:6px}
 .wm{font-size:14px;letter-spacing:.1em}
 .wm b{color:var(--red)}
 #help{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
@@ -81,33 +86,34 @@ main{max-width:480px;margin:0 auto;padding:0 20px 48px}
 </style>
 </head>
 <body>
-<noscript><p style="padding:20px;font-family:sans-serif">Questo gioco ha bisogno di JavaScript per funzionare.</p></noscript>
+<noscript><p style="padding:20px;font-family:sans-serif">Questo gioco ha bisogno di JavaScript per funzionare. / This game needs JavaScript to work.</p></noscript>
 <main>
-<div class="top"><span class="mo wm">Casualità <b>●</b></span><button id="help" type="button" aria-label="Istruzioni">?</button></div>
+<div class="top"><span class="mo wm">Casualità <b>●</b></span><div class="tr"><div class="lg mo"><button type="button" data-lang="it">IT</button><button type="button" data-lang="en">EN</button></div><button id="help" type="button" data-i18n-aria="help">?</button></div></div>
 <div id="prog"></div>
 <div id="fase" class="mo"></div>
 <div id="pn" class="df"></div>
-<div class="mo hint">Tocca un puntino</div>
+<div class="mo hint" data-i18n="hint">Tocca un puntino</div>
 <div class="gw"><div id="grid" class="grid"></div><div id="rv" class="rv"><div id="rvl" class="mo rvl"></div><div id="rvw" class="df rvw"></div></div></div>
-<div id="pw" hidden><h3 class="mo">Il tuo percorso</h3><div id="path"></div></div>
+<div id="pw" hidden><h3 class="mo" data-i18n="path">Il tuo percorso</h3><div id="path"></div></div>
 </main>
 <div class="ov" id="intro"><div class="in">
-<div class="mo wm">Un gioco sul caso <b style="color:var(--red)">●</b></div>
+<div class="lg mo"><button type="button" data-lang="it">IT</button><button type="button" data-lang="en">EN</button></div>
+<div class="mo wm"><span data-i18n="sub">Un gioco sul caso</span> <b style="color:var(--red)">●</b></div>
 <div class="df hero">Casualità<br>( della vita )</div>
 <div class="spec mo" id="sp"></div>
 <ul class="rules">
-<li><span class="mo">01</span><span><b>Una fase alla volta.</b> Tocca un puntino: nasconde una parola.</span></li>
-<li><span class="mo">02</span><span>La parola si scopre e si aggiunge al tuo percorso. Si va solo avanti, non si torna indietro.</span></li>
-<li><span class="mo">03</span><span>Tra le parole ci sono imprevisti: incidenti, malattie, colpi di fortuna.</span></li>
-<li><span class="mo">04</span><span>La morte può nascondersi in qualsiasi fase, anche in un puntino tranquillo. Quando arriva, ti racconto la tua storia.</span></li>
+<li><span class="mo">01</span><span data-i18n="r0"></span></li>
+<li><span class="mo">02</span><span data-i18n="r1"></span></li>
+<li><span class="mo">03</span><span data-i18n="r2"></span></li>
+<li><span class="mo">04</span><span data-i18n="r3"></span></li>
 </ul>
-<button class="bt" id="go" type="button">Inizia</button></div></div>
+<button class="bt" id="go" type="button" data-i18n="start">Inizia</button></div></div>
 <div class="ov" id="end" hidden><div class="in">
 <div id="ek" class="mo" style="color:var(--red)"></div>
-<div class="df et">Nessuno ha scelto da dove partire.</div>
+<div class="df et" data-i18n="nobody">Nessuno ha scelto da dove partire.</div>
 <div id="eb"></div>
-<button class="bt" id="re" type="button">Ricomincia</button>
-<button class="bt alt" id="sh" type="button">Cosa c’era</button>
+<button class="bt" id="re" type="button" data-i18n="again">Ricomincia</button>
+<button class="bt alt" id="sh" type="button" data-i18n="showAll">Cosa c’era</button>
 <div id="all" hidden></div>
 </div></div>
 <script>
@@ -134,28 +140,155 @@ const Z={"Luogo di nascita":["nato a Roma","nato in Sicilia","nato in Giappone",
 "Vecchiaia":["una lettera dal passato~c+","un nipote che ti riempie la casa~p+","un viaggio che hai sempre rimandato~s","la città che non riconosci più","una caduta che cambia tutto~c-","la voce di un vecchio amico al telefono~p+","la casa troppo grande e vuota~p-","una cena a casa tua con tutti~p+"]};
 S.forEach(s=>{if(Z[s[0]])s[2].push(...Z[s[0]])});
 S.unshift(["Sesso","o",["nato uomo","nata donna"]],["Orientamento","o",["etero","omosessuale","bisessuale","lo scopri solo da adulto~c"]],["Corpo","o",["salute di ferro~+","vista debolissima~-","nato con una disabilità~-","malattia genetica rara~--","bellezza che apre porte~+","timidezza che non passa~-","un talento naturale~+","allergia a mezzo mondo","carattere solare~+","altezza fuori dalla media"]]);
+
+/* ---------- Lingua (IT / EN) ---------- */
+const LANG_KEY="casualita-lang";
+let lang=(()=>{let s=null;try{s=localStorage.getItem(LANG_KEY)}catch(e){}
+ if(s==="it"||s==="en")return s;
+ return /^en\b/i.test(navigator.language||"")?"en":"it"})();
+
+const NM_EN={"Sesso":"Sex","Orientamento":"Orientation","Corpo":"Body","Luogo di nascita":"Place of birth","Ceto sociale":"Social class","Infanzia":"Childhood","Adolescenza":"Adolescence","Studio":"Education","Lavoro":"Work","Relazioni":"Relationships","Maturità":"Adulthood","Vecchiaia":"Old age"};
+
+const W_EN={
+"nato uomo":"born male","nata donna":"born female","etero":"straight","omosessuale":"gay","bisessuale":"bisexual","lo scopri solo da adulto":"you only find out as an adult",
+"salute di ferro":"iron health","vista debolissima":"very weak eyesight","nato con una disabilità":"born with a disability","malattia genetica rara":"rare genetic disease","bellezza che apre porte":"beauty that opens doors","timidezza che non passa":"shyness that never fades","un talento naturale":"a natural talent","allergia a mezzo mondo":"allergic to half the world","carattere solare":"sunny personality","altezza fuori dalla media":"height outside the average",
+"nato in Italia":"born in Italy","nato in Europa":"born in Europe","nato in Cina":"born in China","nato in Africa":"born in Africa","nato in America":"born in America","nato in India":"born in India","nato in un villaggio":"born in a village","nato in una metropoli":"born in a metropolis","nato in guerra":"born during a war","nato su un’isola":"born on an island","nato in Medio Oriente":"born in the Middle East","nato in Russia":"born in Russia","nato in un campo profughi":"born in a refugee camp","nato in Brasile":"born in Brazil","nato prematuro":"born prematurely","nato durante un terremoto":"born during an earthquake",
+"nato a Napoli":"born in Naples","nato a Milano":"born in Milan","nato in un paese di montagna":"born in a mountain village","nato in Nigeria":"born in Nigeria","nato a New York":"born in New York","nato in un kibbutz":"born in a kibbutz","nato in una favela":"born in a favela","complicazioni al parto":"complications at birth",
+"nato a Roma":"born in Rome","nato in Sicilia":"born in Sicily","nato in Giappone":"born in Japan","nato in Svezia":"born in Sweden","nato in Argentina":"born in Argentina","nato su una nave di soccorso":"born on a rescue ship","nato in un ospedale senza medici":"born in a hospital with no doctors","nato in un paese che non esiste più":"born in a country that no longer exists",
+"famiglia ricca":"rich family","famiglia benestante":"well-off family","ceto medio":"middle class","famiglia operaia":"working-class family","famiglia povera":"poor family","famiglia numerosa":"large family","figlio unico":"only child","4 fratelli":"4 siblings","genitori separati":"separated parents","famiglia per bene":"respectable family","famiglia di immigrati":"immigrant family","famiglia di artisti":"family of artists","padre assente":"absent father","madre che lavora troppo":"mother who works too much","genitori che perdono il lavoro":"parents who lose their jobs","eredità inattesa dei nonni":"unexpected inheritance from grandparents",
+"famiglia di commercianti":"family of shopkeepers","genitori professori":"parents who are teachers","famiglia di agricoltori":"family of farmers","famiglia di militari":"military family","madre sola":"single mother","genitori medici":"parents who are doctors","nonna che ti cresce":"grandmother who raises you","famiglia molto religiosa":"very religious family",
+"famiglia di pescatori":"family of fishermen","famiglia di ingegneri":"family of engineers","famiglia con una pizzeria":"family with a pizzeria","padre in carcere":"father in prison","madre che fa tre lavori":"mother working three jobs","famiglia diplomatica":"diplomatic family","genitori giovanissimi":"very young parents","vivete in una roulotte":"you live in a caravan",
+"maestra che crede in te":"teacher who believes in you","maestra indifferente":"indifferent teacher","bullismo":"bullying","nonni presenti":"grandparents who are there","nessun libro in casa":"no books at home","scuola lontana":"school far away","orfano":"orphan","quartiere sicuro":"safe neighborhood","quartiere difficile":"difficult neighborhood","genitori che leggono":"parents who read","nessuno ti abbraccia":"nobody hugs you","trasloco continuo":"constant moving","un vicino che ti aiuta":"a neighbor who helps you","incendio in casa":"house fire","febbre che non passa":"fever that won’t go away","giochi in strada":"playing in the street",
+"un cane che diventa tuo fratello":"a dog that becomes your brother","la tata che ti ama":"the nanny who loves you","estate dai nonni al mare":"summer with grandparents at the sea","mensa scolastica gratis":"free school canteen","il papà perde il lavoro":"dad loses his job","il primo libro che leggi":"the first book you read","una casa piena di musica":"a house full of music","annegamento in piscina":"drowning in a pool",
+"un nonno che ti insegna a pescare":"a grandfather who teaches you to fish","il primo giorno di scuola da solo":"the first day of school alone","una maestra che ti sgrida davanti a tutti":"a teacher who scolds you in front of everyone","un fratello maggiore che ti protegge":"an older brother who protects you","cresci tra due lingue":"you grow up between two languages","una vecchia chitarra in casa":"an old guitar at home","dormi in una stanza con quattro persone":"you sleep in a room with four people","un terremoto che cambia la città":"an earthquake that changes the city",
+"amici veri":"real friends","cattive compagnie":"bad company","un educatore che ti guida":"a mentor who guides you","nessuno che ti ascolta":"nobody listens to you","primo amore":"first love","sport":"sport","droga":"drugs","abbandono scolastico":"dropping out of school","scuola privata":"private school","scuola pubblica":"public school","una prof che ti vede":"a teacher who sees you","bocciatura":"failing a year","incidente in motorino":"scooter accident","overdose":"overdose","un libro che ti cambia":"a book that changes you","paralisi dopo un incidente":"paralysis after an accident",
+"un allenatore che crede in te":"a coach who believes in you","il primo telefono":"the first phone","genitori che litigano sempre":"parents who always fight","un viaggio studio":"a study trip","ti scoprono un talento":"they discover a talent in you","esclusione dal gruppo":"excluded from the group","il prof di filosofia":"the philosophy teacher","tatuaggio a 16 anni":"tattoo at 16",
+"il tuo primo bacio":"your first kiss","una band nel garage":"a band in the garage","un amico che parte e non torna":"a friend who leaves and never comes back","ti prendono in giro per l’accento":"they mock your accent","il primo lavoretto estivo":"your first summer job","una scuola che ti boccia il talento":"a school that fails your talent","un viaggio in treno da solo":"a solo train trip","un incontro che ti cambia la vita":"an encounter that changes your life",
+"liceo":"high school","istituto tecnico":"technical institute","università":"university","borsa di studio":"scholarship","niente università":"no university","Erasmus":"Erasmus","studiare di notte":"studying at night","lavoro da studente":"working as a student","dottorato":"PhD","tirocinio non pagato":"unpaid internship","scuola serale":"evening school","corso gratuito per caso":"a free course by chance","un prof che ti nota":"a teacher who notices you","incidente in montagna":"mountain accident","malattia lunga":"long illness","scoperta di una passione":"discovering a passion",
+"stage in un’azienda famosa":"internship at a famous company","scuola di cinema":"film school","ingegneria":"engineering","medicina a numero chiuso":"medicine (limited places)","conservatorio":"conservatory","ti ritiri dall’università":"you drop out of university","bocciato all’ammissione":"rejected at admission","un compagno che diventa socio":"a classmate who becomes a partner",
+"borsa di studio all’estero":"scholarship abroad","un professore che ti stronca":"a professor who crushes you","ti paga gli studi uno zio":"an uncle pays for your studies","studi di notte dopo il turno":"you study at night after your shift","un anno sabbatico":"a sabbatical year","la tesi che diventa un’idea":"the thesis that becomes an idea","ti ritiri per curare un genitore":"you withdraw to care for a parent","ripeti l’anno e trovi l’amore":"you repeat the year and find love",
+"lavoro per bene":"decent job","lavoro precario":"precarious job","disoccupazione":"unemployment","tanti lavori diversi":"many different jobs","lavoro in nero":"undeclared work","imprenditore":"entrepreneur","emigrare":"emigrate","azienda di famiglia":"family business","licenziamento":"dismissal","carriera":"career","mobbing":"workplace bullying","un capo che crede in te":"a boss who believes in you","stipendio troppo basso":"salary too low","caduta dal ponteggio":"fall from scaffolding","fallimento":"bankruptcy","un’idea geniale":"a brilliant idea",
+"apri un negozio":"open a shop","assunto per raccomandazione":"hired through a connection","cucina fino a notte":"cooking until late at night","rider per pagare l’affitto":"delivery rider to pay the rent","freelance senza clienti":"freelancer with no clients","artista che vive d’arte":"artist who lives on art","turni di notte in fabbrica":"night shifts at the factory","scopri un lavoro che ami":"you discover work you love",
+"assunto da una multinazionale":"hired by a multinational","vivi di mance":"you live on tips","fondi una startup":"you found a startup","lavori per tuo padre":"you work for your father","vinci un concorso pubblico":"you win a public competition","un incidente ti ferma per un anno":"an accident stops you for a year","emigri con una valigia":"you emigrate with a suitcase","un cliente che ti cambia la carriera":"a client who changes your career",
+"relazione per bene":"decent relationship","relazione disfunzionale":"dysfunctional relationship","matrimonio":"marriage","divorzio":"divorce","un figlio":"a child","4 figli":"4 children","nessun figlio":"no children","amicizia che dura":"friendship that lasts","tradimento":"betrayal","solitudine":"loneliness","amore a prima vista":"love at first sight","un amico che ti salva":"a friend who saves you","mutuo a due":"joint mortgage","gravidanza imprevista":"unplanned pregnancy","lutto improvviso":"sudden bereavement","incidente d’auto":"car accident",
+"amore che parte e torna":"love that leaves and returns","convivenza troppo presto":"moving in together too soon","un coinquilino amico":"a flatmate who becomes a friend","famiglia allargata":"blended family","amicizia tradita":"betrayed friendship","storia a distanza":"long-distance relationship","adozione":"adoption","aneurisma improvviso":"sudden aneurysm",
+"un matrimonio in una notte":"a marriage in one night","due figli e un cane":"two children and a dog","un amore proibito":"a forbidden love","ti lascia chi non ti lascerebbe mai":"the one who would never leave you leaves","una famiglia scelta":"a chosen family","un lutto che ti cambia":"a bereavement that changes you","ti trasferisci per amore":"you move for love","un matrimonio combinato":"an arranged marriage",
+"promozione":"promotion","debiti":"debts","casa di proprietà":"home ownership","affitto per sempre":"renting forever","burnout":"burnout","un nuovo inizio":"a fresh start","cambio città":"moving city","risparmi":"savings","genitori da assistere":"parents to look after","crisi di mezza età":"midlife crisis","vivere all’estero":"living abroad","un hobby che cambia tutto":"a hobby that changes everything","infarto nel sonno":"heart attack in your sleep","tumore silenzioso":"silent tumor","crisi economica":"economic crisis","vincita alla lotteria":"lottery win",
+"mutuo trentennale":"thirty-year mortgage","cambio carriera a 40 anni":"career change at 40","casa al mare comprata":"seaside home bought","terapia che funziona":"therapy that works","licenziato a 50 anni":"fired at 50","una lite che chiude un rapporto":"a fight that ends a relationship","maratona a 45 anni":"marathon at 45","genitori che si ammalano":"parents who fall ill",
+"apri la tua attività":"you open your own business","ti ammali e cambi priorità":"you fall ill and change your priorities","torni nel paese d’origine":"you return to your home country","diventi mentore di un ragazzo":"you become a mentor to a young person","vendi la casa dei tuoi":"you sell your parents’ house","raggiungi un obiettivo che non volevi più":"you reach a goal you no longer want","una promozione che ti costa una famiglia":"a promotion that costs you a family","scopri di essere stato fortunato":"you discover you were lucky",
+"pensione":"pension","pensione minima":"minimum pension","nipoti":"grandchildren","assistenza dei figli":"care from your children","casa di riposo":"nursing home","memoria che svanisce":"fading memory","viaggi":"travel","orto e giardino":"vegetable garden","vedovanza":"widowhood","un vecchio amico":"an old friend","ricordi":"memories","badante":"live-in carer","eredità da lasciare":"inheritance to leave","caduta in casa":"fall at home","pandemia":"pandemic",
+"bastone e giornale al bar":"cane and newspaper at the bar","la nipote che chiama ogni sera":"the granddaughter who calls every evening","memorie per i nipoti":"memories for the grandchildren","la pensione non basta":"the pension isn’t enough","il medico di una vita":"the family doctor of a lifetime","cena con tutti i figli":"dinner with all the children","il vicino che porta la spesa":"the neighbor who brings the shopping","il giardino che hai piantato":"the garden you planted",
+"una lettera dal passato":"a letter from the past","un nipote che ti riempie la casa":"a grandson who fills your house","un viaggio che hai sempre rimandato":"a trip you always postponed","la città che non riconosci più":"the city you no longer recognize","una caduta che cambia tutto":"a fall that changes everything","la voce di un vecchio amico al telefono":"an old friend’s voice on the phone","la casa troppo grande e vuota":"the house too big and empty","una cena a casa tua con tutti":"a dinner at your home with everyone",
+"Morte":"Death"};
+
+const UI={
+it:{
+ help:"Istruzioni",hint:"Tocca un puntino",path:"Il tuo percorso",hidden:"Puntino nascosto",sub:"Un gioco sul caso",start:"Inizia",again:"Ricomincia",showAll:"Cosa c’era",
+ nobody:"Nessuno ha scelto da dove partire.",phase:"Fase",end:"Fine",last:"Un ultimo puntino",
+ r0:"<b>Una fase alla volta.</b> Tocca un puntino: nasconde una parola.",
+ r1:"La parola si scopre e si aggiunge al tuo percorso. Si va solo avanti, non si torna indietro.",
+ r2:"Tra le parole ci sono imprevisti: incidenti, malattie, colpi di fortuna.",
+ r3:"La morte può nascondersi in qualsiasi fase, anche in un puntino tranquillo. Quando arriva, ti racconto la tua storia.",
+ specs:(f,w)=>[f+" fasi",w+"+ parole nascoste","ogni partita è diversa","1 fine"],
+ endLine:n=>"Fine · "+String(n).padStart(2,"0")+(n===1?" tappa":" tappe"),
+ storyTitle:"La tua storia",writing:"Sto scrivendo la tua storia…",
+ lifeStopped:"La tua vita si è fermata presto, senza preavviso, mentre sembrava tutto tranquillo. Non si sceglie nemmeno quando.",
+ choices:"Quante scelte, davvero?",
+ depend:n=>n+(n===1?" tappa dipendeva ":" tappe dipendevano "),
+ src:{o:"dalla nascita e dalla famiglia in cui sei capitato",p:"dalle persone che hai incontrato: maestri, educatori, amici, amori",m:"dai soldi e dal lavoro",c:"dal caso: incidenti, malattie, colpi di fortuna",s:"dalle tue scelte, ma anche queste dipendevano da dove eri partito e da chi ti ha aiutato"},
+ windUp:"Il vento ti ha spinto in avanti: molte porte si sono aperte senza che tu le aprissi.",
+ windDown:"Il vento ti ha soffiato contro: hai camminato in salita, e non per colpa tua.",
+ windMid:"Un po’ di vento a favore e un po’ contro: come quasi tutti.",
+ quote:"Nessuno sceglie dove nascere, in quale famiglia, con quanti soldi, né chi incontrerà lungo la strada. Chi è nato fortunato non ha meriti da vantare; chi è nato in salita non ha colpe da scontare. Chi ce l’ha fatta ha quasi sempre avuto vento a favore, chi è rimasto indietro ha spesso camminato controvento. Per questo, prima di giudicare una vita, prova a capirla: la tua non l’hai decisa, la attraversi, e come te la attraversano tutti gli altri.",
+ dead:t=>"Arriva «"+t+"»: e tutto si ferma.",
+ sudden:t=>"E poi, senza preavviso: «"+t+"».",
+ finalEnd:" E poi, dopo tutto questo, la fine: come per tutti.",
+ wh:["Alla nascita","Dentro di te","Nel corpo","Dove apri gli occhi","In famiglia","Da bambino","Da ragazzo","Negli studi","Nel lavoro","Negli affetti","A metà vita","Da vecchio"],
+ sent:{
+  0:(t,c)=>"Sei "+(c.gf?"nata femmina":"nato maschio")+".",
+  3:t=>"Apri gli occhi nel mondo che ti è toccato: «"+t+"».",
+  4:t=>"Intorno a te c’è «"+t+"».",
+  2:t=>"Il corpo ti consegna «"+t+"».",
+  5:(t,c)=>"Da "+c.bam+" ti segna «"+t+"».",
+  6:(t,c)=>"Da "+c.rag+" arriva «"+t+"».",
+  1:(t,c)=>"E intanto scopri chi ami: "+c.ori+".",
+  7:t=>"Poi gli studi: «"+t+"».",
+  8:t=>"Il lavoro ha il volto di «"+t+"».",
+  9:t=>"In amore la vita ti porta «"+t+"».",
+  10:t=>"A metà strada ti trovi davanti a «"+t+"».",
+  11:(t,c)=>"Da "+c.vec+" ti restano «"+t+"»."
+ },
+ ori:(t,gf)=>t==="omosessuale"?(gf?"ami le donne":"ami gli uomini"):t==="etero"?(gf?"ami gli uomini":"ami le donne"):t==="bisessuale"?"ami chi ti capita di amare, senza etichette":"solo da adulto capisci davvero chi ami",
+ gender:gf=>({bam:gf?"bambina":"bambino",rag:gf?"ragazza":"ragazzo",vec:gf?"vecchia":"vecchio"}),
+ prompt:(gf,steps,lastEnd)=>"Scrivi in italiano una storia breve (110-150 parole) e avvincente della vita di questa persona, in seconda persona (tu), come l’inizio di un racconto che non riesci a smettere di leggere: apri con un’immagine forte, ritmo, dettagli concreti di luoghi e sentimenti. Concorda il genere in modo corretto: la persona è "+(gf?"nata femmina, quindi usa sei nata, cresciuta, diventata":"nato maschio, quindi usa sei nato, cresciuto, diventato")+". Intreccia nell’ordine della vita tutte queste tappe (puoi adattarle alla frase, ma senza saltarne nessuna):\n"+steps+"\nDai un nome di fantasia a una o due persone importanti (una nonna, un’amica, un amore) e falle vivere come personaggi. Tratta orientamento e corpo come parte naturale di chi è, con rispetto e senza etichette forzate. Non scrivere mai che ha scelto di essere maschio, femmina, omosessuale o altro: sono cose che le accadono. La vita finisce "+(lastEnd?"con la morte, come per tutti.":"proprio con l’ultima tappa, all’improvviso.")+" Tono caldo, intrigante, un po’ poetico, mai giudicante. Niente titolo, niente elenchi, niente morale: solo il racconto, in 2 o 3 paragrafi brevi."
+},
+en:{
+ help:"Instructions",hint:"Tap a dot",path:"Your path",hidden:"Hidden dot",sub:"A game about chance",start:"Start",again:"Start again",showAll:"What was there",
+ nobody:"Nobody chose where to start.",phase:"Phase",end:"End",last:"One last dot",
+ r0:"<b>One phase at a time.</b> Tap a dot: it hides a word.",
+ r1:"The word is revealed and added to your path. You only move forward, never back.",
+ r2:"Among the words there are twists: accidents, illnesses, strokes of luck.",
+ r3:"Death can hide in any phase, even behind a calm dot. When it comes, I tell you your story.",
+ specs:(f,w)=>[f+" phases",w+"+ hidden words","every game is different","1 ending"],
+ endLine:n=>"End · "+String(n).padStart(2,"0")+(n===1?" step":" steps"),
+ storyTitle:"Your story",writing:"Writing your story…",
+ lifeStopped:"Your life stopped early, without warning, while everything seemed calm. You don’t even get to choose when.",
+ choices:"How many choices, really?",
+ depend:n=>n+(n===1?" step depended ":" steps depended "),
+ src:{o:"on birth and the family you happened to be born into",p:"on the people you met: teachers, mentors, friends, lovers",m:"on money and work",c:"on chance: accidents, illness, strokes of luck",s:"on your own choices, though these too depended on where you started and who helped you"},
+ windUp:"The wind pushed you forward: many doors opened without you opening them.",
+ windDown:"The wind blew against you: you walked uphill, and not through your own fault.",
+ windMid:"A bit of wind in your favor and a bit against: like almost everyone.",
+ quote:"Nobody chooses where to be born, into which family, with how much money, or who they will meet along the way. Those born lucky have no merit to boast of; those born uphill have no fault to pay for. Those who made it mostly had the wind at their back; those who fell behind often walked against it. So before judging a life, try to understand it: you did not decide yours, you are living it, and so is everyone else.",
+ dead:t=>"«"+t+"» arrives: and everything stops.",
+ sudden:t=>"And then, without warning: «"+t+"».",
+ finalEnd:" And then, after all this, the end: like everyone else.",
+ wh:["From birth","Inside you","In your body","Where you open your eyes","In the family","As a child","As a teenager","In your studies","At work","In love and friendship","Midway through life","In old age"],
+ sent:{
+  0:(t,c)=>"You were born "+(c.gf?"a girl":"a boy")+".",
+  3:t=>"You open your eyes in the world you were given: «"+t+"».",
+  4:t=>"Around you there is «"+t+"».",
+  2:t=>"Your body hands you «"+t+"».",
+  5:t=>"As a child, «"+t+"» marks you.",
+  6:t=>"As a teenager, «"+t+"» arrives.",
+  1:(t,c)=>"Meanwhile you discover who you love: "+c.ori+".",
+  7:t=>"Then your studies: «"+t+"».",
+  8:t=>"Work wears the face of «"+t+"».",
+  9:t=>"In love, life brings you «"+t+"».",
+  10:t=>"Halfway through, you find yourself facing «"+t+"».",
+  11:t=>"In old age, «"+t+"» is what remains."
+ },
+ ori:(t,gf)=>t==="omosessuale"?(gf?"you love women":"you love men"):t==="etero"?(gf?"you love men":"you love women"):t==="bisessuale"?"you love whoever you happen to love, without labels":"you only truly understand who you love as an adult",
+ gender:gf=>({}),
+ prompt:(gf,steps,lastEnd)=>"Write in English a short, gripping story (110-150 words) of this person’s life, in the second person (“you”), like the opening of a tale you can’t stop reading: start with a strong image, rhythm, concrete details of places and feelings. The person was born "+(gf?"female (a girl)":"male (a boy)")+". Weave in life order all these stages (you may adapt them to the sentences, but skip none):\n"+steps+"\nInvent names for one or two important people (a grandmother, a friend, a lover) and let them live as characters. Treat orientation and body as a natural part of who they are, with respect and without forced labels. Never write that they chose to be male, female, gay or anything else: these things happen to them. Life ends "+(lastEnd?"with death, as for everyone.":"right after the last stage, suddenly.")+" Warm, intriguing, a little poetic, never judging. No title, no lists, no moral: only the story, in 2 or 3 short paragraphs."
+}
+};
+
 const el=id=>document.getElementById(id);
 S.forEach((s,i)=>{s.nodes=s[2].map(w=>{const [t,r=""]=w.split("~");return{t,cat:r.replace(/[+-]/g,"")||s[1],luck:(r.match(/\+/g)||[]).length-(r.match(/-/g)||[]).length,st:i}})});
+const sname=i=>lang==="en"?(NM_EN[S[i][0]]||S[i][0]):S[i][0];
+const wt=n=>lang==="en"?(W_EN[n.t]||n.t):n.t;
 let stageIdx=0,path=[],busy=false;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pr=el("prog");for(let i=0;i<=S.length;i++){const d=document.createElement("span");d.className="pd";pr.appendChild(d)}
 function dots(){[...pr.children].forEach((d,i)=>{d.className="pd"+(stageIdx>=99||i<stageIdx?" on":i===stageIdx?" cur":"")})}
 function render(){
  dots();
+ const d=UI[lang];
  const last=stageIdx>=S.length;
- el("fase").textContent=last?"Fine":"Fase "+String(stageIdx+1).padStart(2,"0")+" / "+String(S.length).padStart(2,"0");
- el("pn").textContent=last?"Un ultimo puntino":S[stageIdx][0];
+ el("fase").textContent=last?d.end:d.phase+" "+String(stageIdx+1).padStart(2,"0")+" / "+String(S.length).padStart(2,"0");
+ el("pn").textContent=last?d.last:sname(stageIdx);
  const g=el("grid");g.innerHTML="";
  const pool=last?null:S[stageIdx].nodes;
  const list=last?[{t:"Morte",cat:"d",luck:0,st:S.length,end:true}]:(pool.length>20?shuffle(pool).slice(0,20):shuffle(pool));
  g.className="grid"+(list.length<=4?" few":"");g.style.gridTemplateColumns="repeat("+Math.min(list.length,4)+",1fr)";
- list.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Puntino nascosto");b.innerHTML="<i></i>";b.style.animationDelay=(i*18)+"ms";b.onclick=()=>pick(n,b);g.appendChild(b)});
+ list.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",d.hidden);b.innerHTML="<i></i>";b.style.animationDelay=(i*18)+"ms";b.onclick=()=>pick(n,b);g.appendChild(b)});
 }
 function addPath(n){
  el("pw").hidden=false;
  const d=document.createElement("div");d.className="pi"+(n.cat==="c"||n.cat==="d"?" red":"");
  d.innerHTML='<span class="pl mo"></span><span class="pwd"></span>';
- d.children[0].textContent=n.end?"Fine":S[n.st][0];d.children[1].textContent=n.t;
+ d.children[0].textContent=n.end?UI[lang].end:sname(n.st);d.children[1].textContent=wt(n);
  el("path").appendChild(d);
 }
 function pick(n,b){
@@ -163,46 +296,43 @@ function pick(n,b){
  try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
  b.classList.add("hit");
  const rv=el("rv");rv.className="rv show"+(n.cat==="c"||n.cat==="d"?" red":"");
- el("rvl").textContent=n.end?"Fine":S[n.st][0];el("rvw").textContent=n.t;
+ el("rvl").textContent=n.end?UI[lang].end:sname(n.st);el("rvw").textContent=wt(n);
  el("grid").classList.add("dim");
  setTimeout(()=>{
   rv.className="rv";path.push(n);addPath(n);
   stageIdx=n.cat==="d"?99:stageIdx+1;
-  if(n.cat==="d"){dots();el("grid").innerHTML="";el("grid").classList.remove("dim");el("pn").textContent="";el("fase").textContent="Fine";setTimeout(finish,400);return}
+  if(n.cat==="d"){dots();el("grid").innerHTML="";el("grid").classList.remove("dim");el("pn").textContent="";el("fase").textContent=UI[lang].end;setTimeout(finish,400);return}
   render();busy=false;
  },1300);
 }
 function finish(){
+ const d=UI[lang];
  const last=path[path.length-1],r=path.slice(0,-1);
  const k=c=>r.filter(n=>n.cat===c).length;
  const L=r.reduce((a,n)=>a+n.luck,0);
- el("ek").textContent="Fine · "+String(r.length).padStart(2,"0")+(r.length===1?" tappa":" tappe");
+ el("ek").textContent=d.endLine(r.length);
  const b=el("eb");b.innerHTML="";
  const add=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;if(tag==="h3")e.classList.add("mo");b.appendChild(e);return e};
- const wh=["Alla nascita","Dentro di te","Nel corpo","Dove apri gli occhi","In famiglia","Da bambino","Da ragazzo","Negli studi","Nel lavoro","Negli affetti","A metà vita","Da vecchio"];
- const ph={o:t=>"ti tocca «"+t+"»",p:t=>"incontri «"+t+"»",m:t=>"soldi e lavoro ti dicono «"+t+"»",c:t=>"arriva, senza preavviso, «"+t+"»",s:t=>"vai verso «"+t+"»",d:t=>"arriva «"+t+"», e tutto si ferma"};
  const gf=path[0]&&path[0].t==="nata donna";
  const by=i=>path.find(n=>!n.end&&n.st===i);
- const bam=gf?"bambina":"bambino",rag=gf?"ragazza":"ragazzo",vec=gf?"vecchia":"vecchio";
- const ori=(()=>{const o=by(1);if(!o)return"";return o.t==="omosessuale"?(gf?"ami le donne":"ami gli uomini"):o.t==="etero"?(gf?"ami gli uomini":"ami le donne"):o.t==="bisessuale"?"ami chi ti capita di amare, senza etichette":"solo da adulto capisci davvero chi ami"})();
- const sent={0:t=>"Sei "+(gf?"nata femmina":"nato maschio")+".",3:t=>"Apri gli occhi nel mondo che ti è toccato: «"+t+"».",4:t=>"Intorno a te c’è «"+t+"».",2:t=>"Il corpo ti consegna «"+t+"».",5:t=>"Da "+bam+" ti segna «"+t+"».",6:t=>"Da "+rag+" arriva «"+t+"».",1:t=>"E intanto scopri chi ami: "+ori+".",7:t=>"Poi gli studi: «"+t+"».",8:t=>"Il lavoro ha il volto di «"+t+"».",9:t=>"In amore la vita ti porta «"+t+"».",10:t=>"A metà strada ti trovi davanti a «"+t+"».",11:t=>"Da "+vec+" ti restano «"+t+"»."};
- const story=[0,3,4,2,5,6,1,7,8,9,10,11].map(i=>{const n=by(i);if(!n)return"";return n.cat==="d"?"Arriva «"+n.t+"»: e tutto si ferma.":n.cat==="c"&&i>=5?"E poi, senza preavviso: «"+n.t+"».":sent[i](n.t)}).filter(Boolean).join(" ")+(last.end?" E poi, dopo tutto questo, la fine: come per tutti.":"");
- add("h3","La tua storia");const sp=add("p",story,"story");
+ const o=by(1);
+ const ctx=Object.assign({gf,ori:o?d.ori(o.t,gf):""},d.gender(gf));
+ const story=[0,3,4,2,5,6,1,7,8,9,10,11].map(i=>{const n=by(i);if(!n)return"";const t=wt(n);return n.cat==="d"?d.dead(t):n.cat==="c"&&i>=5?d.sudden(t):d.sent[i](t,ctx)}).filter(Boolean).join(" ")+(last.end?d.finalEnd:"");
+ add("h3",d.storyTitle);const sp=add("p",story,"story");
  (async()=>{try{
   const sample=window.claude&&await claude.use("sample");if(!sample)return;
-  const st=add("p","Sto scrivendo la tua storia…");st.className="mo";st.style.color="var(--muted)";b.insertBefore(st,sp);
-  const steps=path.filter(n=>!n.end).map((n,i)=>(i+1)+") "+wh[n.st]+": "+n.t).join("\n");
-  const res=await sample("Scrivi in italiano una storia breve (110-150 parole) e avvincente della vita di questa persona, in seconda persona (tu), come l’inizio di un racconto che non riesci a smettere di leggere: apri con un’immagine forte, ritmo, dettagli concreti di luoghi e sentimenti. Concorda il genere in modo corretto: la persona è "+(gf?"nata femmina, quindi usa sei nata, cresciuta, diventata":"nato maschio, quindi usa sei nato, cresciuto, diventato")+". Intreccia nell’ordine della vita tutte queste tappe (puoi adattarle alla frase, ma senza saltarne nessuna):\n"+steps+"\nDai un nome di fantasia a una o due persone importanti (una nonna, un’amica, un amore) e falle vivere come personaggi. Tratta orientamento e corpo come parte naturale di chi è, con rispetto e senza etichette forzate. Non scrivere mai che ha scelto di essere maschio, femmina, omosessuale o altro: sono cose che le accadono. La vita finisce "+(last.end?"con la morte, come per tutti.":"proprio con l’ultima tappa, all’improvviso.")+" Tono caldo, intrigante, un po’ poetico, mai giudicante. Niente titolo, niente elenchi, niente morale: solo il racconto, in 2 o 3 paragrafi brevi.",{modelTier:"default",cache:false});
-  st.remove();if(res&&res.text&&res.text.trim().length>80)sp.textContent=res.text.trim();
- }catch(e){document.querySelectorAll("#eb .mo").forEach(x=>{if(x.textContent.startsWith("Sto scrivendo"))x.remove()})}})();
- if(!last.end)add("p","La tua vita si è fermata presto, senza preavviso, mentre sembrava tutto tranquillo. Non si sceglie nemmeno quando.");
- add("h3","Quante scelte, davvero?");
+  const stl=add("p",d.writing);stl.className="mo";stl.style.color="var(--muted)";b.insertBefore(stl,sp);
+  const steps=path.filter(n=>!n.end).map((n,i)=>(i+1)+") "+d.wh[n.st]+": "+wt(n)).join("\n");
+  const res=await sample(d.prompt(gf,steps,last.end),{modelTier:"default",cache:false});
+  stl.remove();if(res&&res.text&&res.text.trim().length>80)sp.textContent=res.text.trim();
+ }catch(e){document.querySelectorAll("#eb .mo").forEach(x=>{if(x.textContent===d.writing)x.remove()})}})();
+ if(!last.end)add("p",d.lifeStopped);
+ add("h3",d.choices);
  const ul=document.createElement("ul");
- [["o","dalla nascita e dalla famiglia in cui sei capitato"],["p","dalle persone che hai incontrato: maestri, educatori, amici, amori"],["m","dai soldi e dal lavoro"],["c","dal caso: incidenti, malattie, colpi di fortuna"],["s","dalle tue scelte, ma anche queste dipendevano da dove eri partito e da chi ti ha aiutato"]].forEach(([c,t])=>{
-  const n=k(c);if(!n)return;const li=document.createElement("li");if(c==="c")li.style.setProperty("--kk","var(--red)");li.textContent=n+" "+(n===1?"tappa dipendeva ":"tappe dipendevano ")+t+".";ul.appendChild(li)});
+ ["o","p","m","c","s"].forEach(c=>{const n=k(c);if(!n)return;const li=document.createElement("li");if(c==="c")li.style.setProperty("--kk","var(--red)");li.textContent=d.depend(n)+d.src[c]+".";ul.appendChild(li)});
  b.appendChild(ul);
- add("p",L>=3?"Il vento ti ha spinto in avanti: molte porte si sono aperte senza che tu le aprissi.":L<=-3?"Il vento ti ha soffiato contro: hai camminato in salita, e non per colpa tua.":"Un po’ di vento a favore e un po’ contro: come quasi tutti.");
- add("p","Nessuno sceglie dove nascere, in quale famiglia, con quanti soldi, né chi incontrerà lungo la strada. Chi è nato fortunato non ha meriti da vantare; chi è nato in salita non ha colpe da scontare. Chi ce l’ha fatta ha quasi sempre avuto vento a favore, chi è rimasto indietro ha spesso camminato controvento. Per questo, prima di giudicare una vita, prova a capirla: la tua non l’hai decisa, la attraversi, e come te la attraversano tutti gli altri.","q");
+ add("p",L>=3?d.windUp:L<=-3?d.windDown:d.windMid);
+ add("p",d.quote,"q");
  el("all").hidden=true;el("all").innerHTML="";
  el("end").hidden=false;el("end").scrollTop=0;
 }
@@ -218,14 +348,33 @@ el("sh").onclick=()=>{
  if(!a.hidden){a.hidden=true;return}
  a.innerHTML="";
  S.forEach((s,i)=>{
-  const h=document.createElement("h3");h.className="mo";h.style.cssText="margin:20px 0 6px;font-weight:400;color:var(--muted)";h.textContent=s[0];a.appendChild(h);
-  s.nodes.forEach(n=>{const c=document.createElement("span");c.className="chip"+(path.includes(n)?" ch":"")+((n.cat==="c"||n.cat==="d")&&!path.includes(n)?" rd":"");c.textContent=n.t;a.appendChild(c)});
+  const h=document.createElement("h3");h.className="mo";h.style.cssText="margin:20px 0 6px;font-weight:400;color:var(--muted)";h.textContent=sname(i);a.appendChild(h);
+  s.nodes.forEach(n=>{const c=document.createElement("span");c.className="chip"+(path.includes(n)?" ch":"")+((n.cat==="c"||n.cat==="d")&&!path.includes(n)?" rd":"");c.textContent=wt(n);a.appendChild(c)});
  });
  a.hidden=false;a.scrollIntoView({behavior:"smooth"});
 };
-{const tot=S.reduce((a,s)=>a+s[2].length,0);el("sp").innerHTML="<div>"+S.length+" fasi</div><div>"+Math.floor(tot/10)*10+"+ parole nascoste</div><div>ogni partita è diversa</div><div>1 fine</div>"}
+function spec(){const tot=S.reduce((a,s)=>a+s[2].length,0);el("sp").innerHTML=UI[lang].specs(S.length,Math.floor(tot/10)*10).map(x=>"<div>"+x+"</div>").join("")}
+function applyI18n(){
+ const d=UI[lang];
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(e=>{e.innerHTML=d[e.dataset.i18n]});
+ document.querySelectorAll("[data-i18n-aria]").forEach(e=>e.setAttribute("aria-label",d[e.dataset.i18nAria]));
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+ spec();
+}
+function setLang(l){
+ if(l===lang)return;
+ lang=l;try{localStorage.setItem(LANG_KEY,l)}catch(e){}
+ applyI18n();
+ el("all").hidden=true;
+ el("path").innerHTML="";path.forEach(addPath);
+ if(!el("end").hidden){finish();return}
+ if(!busy)render();
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 el("go").onclick=()=>{el("intro").hidden=true;window.scrollTo(0,0)};
 el("help").onclick=()=>{el("intro").hidden=false};
+applyI18n();
 reset();
 </script>
 </body>
